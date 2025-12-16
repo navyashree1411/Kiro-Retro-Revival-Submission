@@ -1,0 +1,30 @@
+{
+  "name": "retro-gaming-platform",
+  "version": "1.0.0",
+  "description": "A retro-styled web gaming platform with classic arcade games",
+  "main": "index.html",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": ["retro", "gaming", "arcade", "snake", "tetris", "crt"],
+  "author": "Retro Gaming Platform",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "fast-check": "^3.15.0",
+    "@types/jest": "^29.5.8"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "setupFilesAfterEnv": ["<rootDir>/test-setup.js"],
+    "testMatch": ["**/*.test.js"],
+    "collectCoverageFrom": [
+      "*.js",
+      "!node_modules/**",
+      "!test-setup.js"
+    ]
+  }
+}

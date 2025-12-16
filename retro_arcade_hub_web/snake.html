@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Snake - Retro Gaming Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Classic Snake game with retro CRT aesthetics">
+    <meta name="keywords" content="snake game, classic arcade, retro gaming, javascript">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Classic Snake</h1>
+            <div class="game-info">
+                <div class="score-display">
+                    <span>Score: <span id="scoreValue">0</span></span>
+                    <span>High Score: <span id="highScoreValue">0</span></span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-container">
+            <div class="game-area">
+                <canvas id="gameCanvas" class="game-canvas" width="400" height="400"></canvas>
+                
+                <div class="game-controls">
+                    <div class="control-instructions">
+                        <h3>Controls</h3>
+                        <div class="control-grid">
+                            <div class="control-item">
+                                <span class="key">↑</span>
+                                <span class="action">Up</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">↓</span>
+                                <span class="action">Down</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">←</span>
+                                <span class="action">Left</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">→</span>
+                                <span class="action">Right</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">Space</span>
+                                <span class="action">Pause</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="key">R</span>
+                                <span class="action">Restart</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-status" id="gameStatus">
+                <p>Use arrow keys to move. Eat food to grow and increase your score!</p>
+            </div>
+
+            <div class="game-buttons">
+                <button class="btn" id="startButton" onclick="snakeGame.startGame()">Start Game</button>
+                <button class="btn" id="pauseButton" onclick="snakeGame.togglePause()" disabled>Pause</button>
+                <button class="btn" id="restartButton" onclick="snakeGame.restartGame()" disabled>Restart</button>
+                <button class="btn back-btn" onclick="goBackToDashboard()">← Back to Dashboard</button>
+            </div>
+        </main>
+
+        <footer style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--crt-border);">
+            <p style="color: var(--crt-green); opacity: 0.7; font-size: 0.9rem;">
+                Classic Snake Game | Use arrow keys to control the snake
+            </p>
+        </footer>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="game-over" style="display: none;">
+        <h2>Game Over!</h2>
+        <p>Final Score: <span id="finalScore">0</span></p>
+        <p id="highScoreMessage"></p>
+        <div class="game-over-buttons">
+            <button class="btn" onclick="snakeGame.restartGame()">Play Again</button>
+            <button class="btn" onclick="goBackToDashboard()">Back to Dashboard</button>
+        </div>
+    </div>
+
+    <script src="snake.js"></script>
+    <script>
+        /**
+         * Navigate back to the dashboard
+         */
+        function goBackToDashboard() {
+            try {
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('Navigation error:', error);
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize game when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Snake game page loaded');
+        });
+    </script>
+</body>
+</html>

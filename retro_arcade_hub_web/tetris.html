@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adversarial Tetris - Retro Gaming Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Adversarial Tetris - Coming soon to the Retro Gaming Platform">
+    <meta name="keywords" content="tetris, adversarial tetris, pygame, retro gaming, coming soon">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Adversarial Tetris (Pygame version link coming soon!)</h1>
+        </header>
+
+        <main class="placeholder-content">
+            <div class="placeholder-info">
+                <div class="tetris-preview">
+                    <div class="tetris-blocks">
+                        <!-- ASCII art representation of Tetris blocks -->
+                        <div class="block-row">
+                            <span class="block t-block">■</span>
+                            <span class="block t-block">■</span>
+                            <span class="block t-block">■</span>
+                        </div>
+                        <div class="block-row">
+                            <span class="block empty">□</span>
+                            <span class="block t-block">■</span>
+                            <span class="block empty">□</span>
+                        </div>
+                        <div class="block-row">
+                            <span class="block l-block">■</span>
+                            <span class="block l-block">■</span>
+                            <span class="block l-block">■</span>
+                        </div>
+                        <div class="block-row">
+                            <span class="block l-block">■</span>
+                            <span class="block empty">□</span>
+                            <span class="block empty">□</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coming-soon-details">
+                    <h2>What is Adversarial Tetris?</h2>
+                    <p>
+                        Adversarial Tetris is a challenging twist on the classic block-stacking game. 
+                        Unlike traditional Tetris, this version features an AI opponent that actively 
+                        tries to give you the worst possible pieces at the worst possible times!
+                    </p>
+
+                    <h3>Planned Features:</h3>
+                    <ul class="feature-list">
+                        <li>AI-powered adversarial piece selection</li>
+                        <li>Multiple difficulty levels</li>
+                        <li>Retro CRT visual effects</li>
+                        <li>Classic arcade sound effects</li>
+                        <li>High score tracking</li>
+                        <li>Pygame-powered smooth gameplay</li>
+                    </ul>
+
+                    <div class="development-status">
+                        <h3>Development Status:</h3>
+                        <div class="status-bar">
+                            <div class="status-progress" style="width: 25%;"></div>
+                        </div>
+                        <p class="status-text">25% Complete - Core mechanics in development</p>
+                    </div>
+
+                    <div class="release-info">
+                        <p class="release-note">
+                            <strong>Expected Release:</strong> Coming Soon™
+                        </p>
+                        <p class="tech-note">
+                            This game will be built using Python and Pygame for enhanced performance 
+                            and advanced AI capabilities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <button class="btn back-btn" onclick="goBackToDashboard()" id="backButton">
+                    ← Back to Dashboard
+                </button>
+                
+                <div class="alternative-games">
+                    <p>While you wait, try our other games:</p>
+                    <button class="btn game-link-btn" onclick="openSnakeGame()">
+                        Play Classic Snake →
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--crt-border);">
+            <p style="color: var(--crt-green); opacity: 0.7; font-size: 0.9rem;">
+                Stay tuned for updates! Follow development progress on our platform.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * Navigate back to the dashboard
+         */
+        function goBackToDashboard() {
+            try {
+                // Try to close the current tab and return to dashboard
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    // If no history, navigate to dashboard
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('Navigation error:', error);
+                // Fallback: direct navigation to dashboard
+                window.location.href = 'index.html';
+            }
+        }
+
+        /**
+         * Open Snake game
+         */
+        function openSnakeGame() {
+            try {
+                window.open('snake.html', '_blank', 'noopener,noreferrer');
+            } catch (error) {
+                console.error('Failed to open Snake game:', error);
+                // Fallback: navigate in same tab
+                window.location.href = 'snake.html';
+            }
+        }
+
+        /**
+         * Add keyboard navigation support
+         */
+        document.addEventListener('keydown', (event) => {
+            switch (event.key) {
+                case 'Escape':
+                case 'Backspace':
+                    event.preventDefault();
+                    goBackToDashboard();
+                    break;
+                
+                case 'Enter':
+                    if (event.target.id === 'backButton') {
+                        event.preventDefault();
+                        goBackToDashboard();
+                    }
+                    break;
+            }
+        });
+
+        /**
+         * Add some interactive effects
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate the Tetris blocks
+            const blocks = document.querySelectorAll('.block:not(.empty)');
+            blocks.forEach((block, index) => {
+                setTimeout(() => {
+                    block.style.animation = 'pulse 2s ease-in-out infinite';
+                    block.style.animationDelay = `${index * 0.2}s`;
+                }, 1000);
+            });
+
+            // Animate progress bar
+            const progressBar = document.querySelector('.status-progress');
+            if (progressBar) {
+                setTimeout(() => {
+                    progressBar.style.transition = 'width 2s ease-out';
+                    progressBar.style.width = '25%';
+                }, 500);
+            }
+
+            console.log('Tetris placeholder page loaded');
+        });
+    </script>
+</body>
+</html>
